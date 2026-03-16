@@ -1,0 +1,71 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+
+    <Dialog title="Drug" contentWidth="540px" draggable="true" resizable="true">
+        <content>
+            <form:SimpleForm editable="true" layout="ResponsiveGridLayout"
+                labelSpanL="4" labelSpanM="4" columnsL="2" columnsM="2"
+                class="sapUiSmallMargin">
+                <form:content>
+
+                    <Label text="Drug Name" required="true" />
+                    <Input value="{drugModel>/currentDrug/name}" placeholder="e.g. Paracetamol" />
+
+                    <Label text="Batch ID" required="true" />
+                    <Input value="{drugModel>/currentDrug/batch}" placeholder="e.g. B1023" />
+
+                    <Label text="Category" />
+                    <Select selectedKey="{drugModel>/currentDrug/category}">
+                        <core:Item key="Tablet"    text="Tablet" />
+                        <core:Item key="Injection" text="Injection" />
+                        <core:Item key="Syrup"     text="Syrup" />
+                        <core:Item key="Capsule"   text="Capsule" />
+                    </Select>
+
+                    <Label text="Plant" />
+                    <Input value="{drugModel>/currentDrug/plant}" placeholder="e.g. Bangalore" />
+
+                    <Label text="Quantity" required="true" />
+                    <StepInput value="{drugModel>/currentDrug/quantity}" min="0" step="1" />
+
+                    <Label text="Expiry Date" required="true" />
+                    <DatePicker value="{drugModel>/currentDrug/expiry}"
+                        valueFormat="yyyy-MM-dd" displayFormat="dd MMM yyyy" />
+
+                    <Label text="Manufacturer" />
+                    <Input value="{drugModel>/currentDrug/manufacturer}" placeholder="e.g. Cipla" />
+
+                    <Label text="Storage Condition" />
+                    <Select selectedKey="{drugModel>/currentDrug/storage}">
+                        <core:Item key="Room Temperature"    text="Room Temperature" />
+                        <core:Item key="Below 25C"           text="Below 25C" />
+                        <core:Item key="Below 30C"           text="Below 30C" />
+                        <core:Item key="Refrigerated 2-8C"   text="Refrigerated 2-8C" />
+                        <core:Item key="Frozen"              text="Frozen" />
+                    </Select>
+
+                    <Label text="Manufacture Date" />
+                    <DatePicker value="{drugModel>/currentDrug/mfg}"
+                        valueFormat="yyyy-MM-dd" displayFormat="dd MMM yyyy" />
+
+                    <Label text="Unit Price" />
+                    <Input value="{drugModel>/currentDrug/price}" type="Number" placeholder="0.00" />
+
+                    <Label text="Notes" />
+                    <TextArea value="{drugModel>/currentDrug/notes}"
+                        rows="2" placeholder="Any notes..." growing="true" />
+
+                </form:content>
+            </form:SimpleForm>
+        </content>
+        <beginButton>
+            <Button text="Save" type="Emphasized" press="onSaveDrug" />
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press="onCancelDrug" />
+        </endButton>
+    </Dialog>
+
+</core:FragmentDefinition>

@@ -1,0 +1,125 @@
+<mvc:View
+    controllerName="com.pharma.inventory.druginventoryapp.controller.DrugDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    displayBlock="true">
+
+    <Page id="detailPage" showNavButton="true" navButtonPress="onNavBack">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button icon="sap-icon://nav-back" press="onNavBack" />
+                    <Title text="{drugModel>/currentDrug/name}" />
+                </contentLeft>
+                <contentRight>
+                    <Button text="Edit"   icon="sap-icon://edit"   type="Emphasized" press="onEditDrug" />
+                    <Button text="Delete" icon="sap-icon://delete" type="Reject"     press="onDeleteDrug" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+
+            <!-- Header Card -->
+            <Panel class="sapUiSmallMargin">
+                <content>
+                    <HBox alignItems="Center" class="sapUiSmallMargin">
+                        <VBox>
+                            <Title text="{drugModel>/currentDrug/name}" level="H2" />
+                            <HBox class="sapUiTinyMarginTop">
+                                <ObjectStatus text="{drugModel>/currentDrug/batch}"
+                                    icon="sap-icon://tag" class="sapUiTinyMarginEnd" />
+                                <ObjectStatus text="{drugModel>/currentDrug/manufacturer}"
+                                    icon="sap-icon://building" class="sapUiTinyMarginEnd" />
+                                <ObjectStatus text="{drugModel>/currentDrug/category}"
+                                    state="{path:'drugModel>/currentDrug/category', formatter:'.formatter.categoryState'}"
+                                    class="sapUiTinyMarginEnd" />
+                                <ObjectStatus
+                                    text="{path:'drugModel>/currentDrug/expiry', formatter:'.formatter.expiryStatusText'}"
+                                    state="{path:'drugModel>/currentDrug/expiry', formatter:'.formatter.expiryStatusState'}"
+                                    icon="{path:'drugModel>/currentDrug/expiry', formatter:'.formatter.expiryStatusIcon'}" />
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </content>
+            </Panel>
+
+            <!-- Detail Sections -->
+            <l:Grid defaultSpan="L6 M6 S12"
+                class="sapUiSmallMarginBegin sapUiSmallMarginEnd">
+                <l:content>
+
+                    <Panel headerText="Drug Information" expandable="true" expanded="true">
+                        <content>
+                            <form:SimpleForm editable="false" layout="ResponsiveGridLayout"
+                                labelSpanL="5" labelSpanM="5" labelSpanS="12">
+                                <form:content>
+                                    <Label text="Drug Name" />
+                                    <Text text="{drugModel>/currentDrug/name}" />
+                                    <Label text="Batch ID" />
+                                    <Text text="{drugModel>/currentDrug/batch}" />
+                                    <Label text="Category" />
+                                    <ObjectStatus text="{drugModel>/currentDrug/category}"
+                                        state="{path:'drugModel>/currentDrug/category', formatter:'.formatter.categoryState'}" />
+                                    <Label text="Manufacturer" />
+                                    <Text text="{drugModel>/currentDrug/manufacturer}" />
+                                    <Label text="Manufacture Date" />
+                                    <Text text="{path:'drugModel>/currentDrug/mfg', formatter:'.formatter.formatDate'}" />
+                                    <Label text="Notes" />
+                                    <Text text="{drugModel>/currentDrug/notes}" />
+                                </form:content>
+                            </form:SimpleForm>
+                        </content>
+                    </Panel>
+
+                    <Panel headerText="Stock and Location" expandable="true" expanded="true">
+                        <content>
+                            <form:SimpleForm editable="false" layout="ResponsiveGridLayout"
+                                labelSpanL="5" labelSpanM="5" labelSpanS="12">
+                                <form:content>
+                                    <Label text="Plant" />
+                                    <Text text="{drugModel>/currentDrug/plant}" />
+                                    <Label text="Quantity" />
+                                    <ObjectNumber number="{drugModel>/currentDrug/quantity}" unit="units"
+                                        state="{path:'drugModel>/currentDrug/quantity', formatter:'.formatter.quantityState'}" />
+                                    <Label text="Unit Price (Rs)" />
+                                    <ObjectNumber number="{drugModel>/currentDrug/price}" unit="Rs" />
+                                    <Label text="Total Stock Value" />
+                                    <ObjectNumber
+                                        number="{path:'drugModel>/currentDrug', formatter:'.formatter.totalValue'}"
+                                        unit="Rs" emphasized="true" />
+                                    <Label text="Storage Condition" />
+                                    <Text text="{drugModel>/currentDrug/storage}" />
+                                </form:content>
+                            </form:SimpleForm>
+                        </content>
+                    </Panel>
+
+                    <Panel headerText="Expiry Tracking" expandable="true" expanded="true">
+                        <content>
+                            <form:SimpleForm editable="false" layout="ResponsiveGridLayout"
+                                labelSpanL="5" labelSpanM="5" labelSpanS="12">
+                                <form:content>
+                                    <Label text="Expiry Date" />
+                                    <Text text="{path:'drugModel>/currentDrug/expiry', formatter:'.formatter.formatDate'}" />
+                                    <Label text="Days Remaining" />
+                                    <ObjectStatus
+                                        text="{path:'drugModel>/currentDrug/expiry', formatter:'.formatter.daysRemainingText'}"
+                                        state="{path:'drugModel>/currentDrug/expiry', formatter:'.formatter.expiryStatusState'}" />
+                                    <Label text="Expiry Status" />
+                                    <ObjectStatus
+                                        text="{path:'drugModel>/currentDrug/expiry', formatter:'.formatter.expiryStatusText'}"
+                                        state="{path:'drugModel>/currentDrug/expiry', formatter:'.formatter.expiryStatusState'}"
+                                        icon="{path:'drugModel>/currentDrug/expiry', formatter:'.formatter.expiryStatusIcon'}" />
+                                </form:content>
+                            </form:SimpleForm>
+                        </content>
+                    </Panel>
+
+                </l:content>
+            </l:Grid>
+        </content>
+    </Page>
+</mvc:View>

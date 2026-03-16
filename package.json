@@ -1,0 +1,13 @@
+{
+  "name": "drug-inventory-app",
+  "version": "1.0.0",
+  "description": "Pharmaceutical Drug Inventory SAP UI5 Application",
+  "scripts": {
+    "start": "ui5 serve",
+    "build": "ui5 build --all"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^4.0.48",
+    "ui5-middleware-livereload": "^3.2.1"
+  }
+}

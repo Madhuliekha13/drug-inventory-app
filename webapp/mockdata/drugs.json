@@ -1,0 +1,23 @@
+{
+    "drugs": [
+        { "id":"D001","name":"Paracetamol","batch":"B1023","category":"Tablet","plant":"Bangalore","quantity":200,"expiry":"2027-05-10","manufacturer":"Cipla","storage":"Room Temperature","mfg":"2024-05-10","price":2.5,"notes":"" },
+        { "id":"D002","name":"Aspirin","batch":"B2041","category":"Tablet","plant":"Mumbai","quantity":150,"expiry":"2025-12-31","manufacturer":"Sun Pharma","storage":"Below 25C","mfg":"2023-12-01","price":3.0,"notes":"Anticoagulant" },
+        { "id":"D003","name":"Insulin","batch":"B3055","category":"Injection","plant":"Hyderabad","quantity":50,"expiry":"2025-08-15","manufacturer":"Novo Nordisk","storage":"Refrigerated 2-8C","mfg":"2024-02-01","price":250.0,"notes":"Cold chain required" },
+        { "id":"D004","name":"Amoxicillin","batch":"B4012","category":"Capsule","plant":"Chennai","quantity":8,"expiry":"2026-03-20","manufacturer":"Dr. Reddys","storage":"Room Temperature","mfg":"2024-03-01","price":12.0,"notes":"Antibiotic" },
+        { "id":"D005","name":"Metformin","batch":"B5078","category":"Tablet","plant":"Pune","quantity":300,"expiry":"2028-01-01","manufacturer":"Cipla","storage":"Room Temperature","mfg":"2025-01-01","price":4.5,"notes":"" },
+        { "id":"D006","name":"Ibuprofen","batch":"B6033","category":"Tablet","plant":"Delhi","quantity":5,"expiry":"2024-11-30","manufacturer":"Sun Pharma","storage":"Below 30C","mfg":"2022-11-01","price":5.0,"notes":"Expired" },
+        { "id":"D007","name":"Salbutamol","batch":"B7091","category":"Syrup","plant":"Ahmedabad","quantity":80,"expiry":"2025-04-05","manufacturer":"GlaxoSmithKline","storage":"Room Temperature","mfg":"2023-04-01","price":35.0,"notes":"Bronchodilator" },
+        { "id":"D008","name":"Ceftriaxone","batch":"B8011","category":"Injection","plant":"Kolkata","quantity":40,"expiry":"2026-09-12","manufacturer":"Pfizer","storage":"Refrigerated 2-8C","mfg":"2024-09-01","price":85.0,"notes":"IV Antibiotic" },
+        { "id":"D009","name":"Omeprazole","batch":"B9044","category":"Capsule","plant":"Bangalore","quantity":7,"expiry":"2026-07-01","manufacturer":"Dr. Reddys","storage":"Room Temperature","mfg":"2024-07-01","price":8.0,"notes":"Low Stock" },
+        { "id":"D010","name":"Losartan","batch":"B1055","category":"Tablet","plant":"Mumbai","quantity":220,"expiry":"2027-11-22","manufacturer":"Cipla","storage":"Room Temperature","mfg":"2024-11-01","price":6.0,"notes":"Blood pressure" },
+        { "id":"D011","name":"Cough Syrup","batch":"B1209","category":"Syrup","plant":"Hyderabad","quantity":90,"expiry":"2026-12-01","manufacturer":"Mankind Pharma","storage":"Below 25C","mfg":"2024-12-01","price":55.0,"notes":"" },
+        { "id":"D012","name":"Doxycycline","batch":"B1301","category":"Capsule","plant":"Pune","quantity":3,"expiry":"2025-10-15","manufacturer":"Lupin","storage":"Room Temperature","mfg":"2023-10-01","price":18.0,"notes":"Low Stock" },
+        { "id":"D013","name":"Diclofenac Gel","batch":"B1405","category":"Syrup","plant":"Delhi","quantity":120,"expiry":"2027-06-30","manufacturer":"Cipla","storage":"Below 25C","mfg":"2025-06-01","price":40.0,"notes":"Topical" },
+        { "id":"D014","name":"Atorvastatin","batch":"B1511","category":"Tablet","plant":"Bangalore","quantity":180,"expiry":"2028-03-01","manufacturer":"Dr. Reddys","storage":"Room Temperature","mfg":"2025-03-01","price":9.5,"notes":"Cholesterol" },
+        { "id":"D015","name":"Ranitidine","batch":"B1132","category":"Tablet","plant":"Chennai","quantity":60,"expiry":"2025-03-10","manufacturer":"Sun Pharma","storage":"Room Temperature","mfg":"2023-03-01","price":3.5,"notes":"Check recall" }
+    ],
+    "kpi": { "total": 15, "low": 0, "expired": 0, "expiring": 0 },
+    "activeFilter": "all",
+    "editMode": "add",
+    "currentDrug": {}
+}

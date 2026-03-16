@@ -1,0 +1,89 @@
+<mvc:View
+    controllerName="com.pharma.inventory.druginventoryapp.controller.DrugList"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    displayBlock="true">
+
+    <Page id="drugListPage" showNavButton="true" navButtonPress="onNavBack">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button icon="sap-icon://nav-back" press="onNavBack" />
+                    <Title text="Drug List" />
+                </contentLeft>
+                <contentRight>
+                    <SearchField id="searchField"
+                        placeholder="Search Drug"
+                        liveChange="onSearch"
+                        width="260px" />
+                    <Button icon="sap-icon://add" text="Add Drug"
+                        type="Emphasized" press="onAddDrug" />
+                    
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <subHeader>
+            <Bar>
+                <contentLeft>
+                    <Label text="Filter: " design="Bold" />
+                    <Button id="fAll"      text="All"          press="onFilter" type="Emphasized" class="sapUiTinyMarginEnd" />
+                    <Button id="fExpired"  text="Expired"      press="onFilter" type="Default"    class="sapUiTinyMarginEnd" />
+                    <Button id="fExpiring" text="Expiring Soon" press="onFilter" type="Default"   class="sapUiTinyMarginEnd" />
+                    <Button id="fLow"      text="Low Stock"    press="onFilter" type="Default"    class="sapUiTinyMarginEnd" />
+                    <Button id="fTablet"   text="Tablet"       press="onFilter" type="Default"    class="sapUiTinyMarginEnd" />
+                    <Button id="fInject"   text="Injection"    press="onFilter" type="Default"    class="sapUiTinyMarginEnd" />
+                    <Button id="fSyrup"    text="Syrup"        press="onFilter" type="Default"    class="sapUiTinyMarginEnd" />
+                    <Button id="fCapsule"  text="Capsule"      press="onFilter" type="Default"    class="sapUiTinyMarginEnd" />
+                </contentLeft>
+                <contentRight>
+                    <Label id="recordCount" text="" />
+                    <Button icon="sap-icon://refresh" press="onRefresh" tooltip="Refresh" />
+                </contentRight>
+            </Bar>
+        </subHeader>
+
+        <content>
+            <Table id="drugTable"
+                items="{drugModel>/drugs}"
+                growing="true"
+                growingThreshold="15"
+                alternateRowColors="true"
+                noDataText="No drugs found.">
+
+                <columns>
+                    <Column width="18%"><Text text="Drug Name" /></Column>
+                    <Column width="10%"><Text text="Batch ID" /></Column>
+                    <Column width="10%"><Text text="Category" /></Column>
+                    <Column width="12%"><Text text="Plant" /></Column>
+                    <Column width="8%"  hAlign="End"><Text text="Qty" /></Column>
+                    <Column width="11%"><Text text="Expiry Date" /></Column>
+                    <Column width="13%"><Text text="Manufacturer" /></Column>
+                    <Column width="10%"><Text text="Status" /></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem press="onDrugRowPress" type="Navigation">
+                        <cells>
+                            <ObjectIdentifier title="{drugModel>name}" text="{drugModel>batch}" />
+                            <Text text="{drugModel>batch}" />
+                            <ObjectStatus text="{drugModel>category}"
+                                state="{path:'drugModel>category', formatter:'.formatter.categoryState'}" />
+                            <Text text="{drugModel>plant}" />
+                            <ObjectNumber number="{drugModel>quantity}" unit="units"
+                                state="{path:'drugModel>quantity', formatter:'.formatter.quantityState'}" />
+                            <Text text="{path:'drugModel>expiry', formatter:'.formatter.formatDate'}" />
+                            <Text text="{drugModel>manufacturer}" />
+                            <ObjectStatus
+                                text="{path:'drugModel>expiry', formatter:'.formatter.expiryStatusText'}"
+                                state="{path:'drugModel>expiry', formatter:'.formatter.expiryStatusState'}"
+                                icon="{path:'drugModel>expiry', formatter:'.formatter.expiryStatusIcon'}" />
+                            
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

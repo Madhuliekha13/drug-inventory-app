@@ -1,0 +1,11 @@
+<mvc:View
+    controllerName="com.pharma.inventory.druginventoryapp.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    displayBlock="true">
+
+    <Shell id="shell">
+        <App id="idAppControl" autoFocus="false" />
+    </Shell>
+
+</mvc:View>

@@ -1,0 +1,137 @@
+<mvc:View
+    controllerName="com.pharma.inventory.druginventoryapp.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    displayBlock="true">
+
+    <Page id="dashboardPage" showNavButton="false">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Title text="PharmaStock - Drug Inventory Dashboard" />
+                </contentLeft>
+                <contentRight>
+                    <Button icon="sap-icon://add" text="Add Drug" type="Emphasized" press="onAddDrug" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+
+            <MessageStrip id="alertStrip" text="" type="Warning"
+                showIcon="true" showCloseButton="true" visible="false"
+                class="sapUiSmallMargin" />
+
+            <!-- KPI Tiles -->
+            <Panel headerText="Inventory Overview" class="sapUiSmallMarginBottom">
+                <content>
+                    <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMargin">
+
+                        <GenericTile header="Total Drugs" subheader="In Inventory"
+                            press="onNavToDrugList" frameType="TwoByOne"
+                            class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+                            <tileContent>
+                                <TileContent>
+                                    <content>
+                                        <NumericContent value="{drugModel>/kpi/total}"
+                                            valueColor="Neutral" icon="sap-icon://pharmacy" />
+                                    </content>
+                                </TileContent>
+                            </tileContent>
+                        </GenericTile>
+
+                        <GenericTile header="Low Stock" subheader="Qty 10 or less"
+                            press="onViewLowStock" frameType="TwoByOne"
+                            class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+                            <tileContent>
+                                <TileContent>
+                                    <content>
+                                        <NumericContent value="{drugModel>/kpi/low}"
+                                            valueColor="Critical" icon="sap-icon://alert" />
+                                    </content>
+                                </TileContent>
+                            </tileContent>
+                        </GenericTile>
+
+                        <GenericTile header="Expired" subheader="Past expiry date"
+                            press="onTileExpiredPress" frameType="TwoByOne"
+                            class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+                            <tileContent>
+                                <TileContent>
+                                    <content>
+                                        <NumericContent value="{drugModel>/kpi/expired}"
+                                            valueColor="Error" icon="sap-icon://decline" />
+                                    </content>
+                                </TileContent>
+                            </tileContent>
+                        </GenericTile>
+
+                        <GenericTile header="Expiring Soon" subheader="Within 30 days"
+                            press="onViewExpiring" frameType="TwoByOne"
+                            class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+                            <tileContent>
+                                <TileContent>
+                                    <content>
+                                        <NumericContent value="{drugModel>/kpi/expiring}"
+                                            valueColor="Critical" icon="sap-icon://warning" />
+                                    </content>
+                                </TileContent>
+                            </tileContent>
+                        </GenericTile>
+
+                    </l:HorizontalLayout>
+                </content>
+            </Panel>
+
+            <!-- Quick Navigation -->
+            <Panel headerText="Quick Navigation" class="sapUiSmallMarginBottom">
+                <content>
+                    <HBox wrap="Wrap" class="sapUiSmallMargin">
+                        <Button text="Go to Drug List"  type="Emphasized" icon="sap-icon://list"
+                            press="onNavToDrugList" class="sapUiSmallMarginEnd sapUiSmallMarginBottom" />
+                        <Button text="Add New Drug"     type="Accept"     icon="sap-icon://add"
+                            press="onAddDrug"      class="sapUiSmallMarginEnd sapUiSmallMarginBottom" />
+                        <Button text="Expiring Soon"    type="Attention"  icon="sap-icon://warning"
+                            press="onViewExpiring" class="sapUiSmallMarginEnd sapUiSmallMarginBottom" />
+                        <Button text="Low Stock"                          icon="sap-icon://alert"
+                            press="onViewLowStock" class="sapUiSmallMarginEnd sapUiSmallMarginBottom" />
+                    </HBox>
+                </content>
+            </Panel>
+
+            <!-- Summary Table -->
+            <Panel headerText="Drug Stock Summary" expandable="true" expanded="true">
+                <content>
+                    <Table id="dashTable" items="{drugModel>/drugs}"
+                        growing="true" growingThreshold="5">
+                        <columns>
+                            <Column><Text text="Drug Name" /></Column>
+                            <Column><Text text="Category" /></Column>
+                            <Column hAlign="End"><Text text="Quantity" /></Column>
+                            <Column><Text text="Expiry" /></Column>
+                            <Column><Text text="Status" /></Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem press="onDashRowPress" type="Navigation">
+                                <cells>
+                                    <ObjectIdentifier title="{drugModel>name}" text="{drugModel>batch}" />
+                                    <ObjectStatus text="{drugModel>category}"
+                                        state="{path:'drugModel>category', formatter:'.formatter.categoryState'}" />
+                                    <ObjectNumber number="{drugModel>quantity}" unit="units"
+                                        state="{path:'drugModel>quantity', formatter:'.formatter.quantityState'}" />
+                                    <Text text="{path:'drugModel>expiry', formatter:'.formatter.formatDate'}" />
+                                    <ObjectStatus
+                                        text="{path:'drugModel>expiry', formatter:'.formatter.expiryStatusText'}"
+                                        state="{path:'drugModel>expiry', formatter:'.formatter.expiryStatusState'}"
+                                        icon="{path:'drugModel>expiry', formatter:'.formatter.expiryStatusIcon'}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </content>
+            </Panel>
+
+        </content>
+    </Page>
+</mvc:View>

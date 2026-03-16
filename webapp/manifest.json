@@ -1,0 +1,68 @@
+{
+    "_version": "1.58.0",
+    "sap.app": {
+        "id": "com.pharma.inventory.druginventoryapp",
+        "type": "application",
+        "title": "Drug Inventory App",
+        "description": "Pharmaceutical Drug Inventory Management",
+        "applicationVersion": { "version": "1.0.0" },
+        "i18n": "i18n/i18n.properties"
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+    },
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "com.pharma.inventory.druginventoryapp.view.App",
+            "type": "XML",
+            "async": true,
+            "id": "app"
+        },
+        "dependencies": {
+            "minUI5Version": "1.120.0",
+            "libs": {
+                "sap.ui.core": {},
+                "sap.m": {},
+                "sap.ui.layout": {},
+                "sap.f": {}
+            }
+        },
+        "contentDensities": { "compact": true, "cozy": true },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "com.pharma.inventory.druginventoryapp.i18n.i18n"
+                }
+            },
+            "drugModel": {
+                "type": "sap.ui.model.json.JSONModel",
+                "uri": "mockdata/drugs.json"
+            }
+        },
+        "resources": {
+            "css": [{ "uri": "css/style.css" }]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "viewPath": "com.pharma.inventory.druginventoryapp.view",
+                "controlId": "idAppControl",
+                "controlAggregation": "pages",
+                "async": true
+            },
+            "routes": [
+                { "name": "dashboard",  "pattern": "",             "target": "dashboard"  },
+                { "name": "drugList",   "pattern": "drugs",        "target": "drugList"   },
+                { "name": "drugDetail", "pattern": "drugs/{drugId}","target": "drugDetail" }
+            ],
+            "targets": {
+                "dashboard":  { "viewName": "Dashboard",  "viewId": "dashboard",  "viewLevel": 1 },
+                "drugList":   { "viewName": "DrugList",   "viewId": "drugList",   "viewLevel": 2 },
+                "drugDetail": { "viewName": "DrugDetail", "viewId": "drugDetail", "viewLevel": 3 }
+            }
+        }
+    }
+}
