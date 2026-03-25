@@ -24,7 +24,7 @@
                 class="sapUiSmallMargin" />
 
             <!-- KPI Tiles -->
-            <Panel headerText="Inventory Overview" class="sapUiSmallMarginBottom">
+            <Panel headerText="Inventory Overview"  class="invento sapUiSmallMarginBottom">
                 <content>
                     <l:HorizontalLayout allowWrapping="true" class="sapUiSmallMargin">
 
